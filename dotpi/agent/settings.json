@@ -11,6 +11,7 @@
     "anthropic/claude-haiku-4-5",
     "anthropic/claude-sonnet-4-5"
   ],
-  "defaultProvider": "anthropic",
-  "defaultModel": "claude-sonnet-4-6"
+  "defaultProvider": "enmaas",
+  "defaultModel": "rits/zai-org/glm-5-3",
+  "defaultThinkingLevel": "medium"
 }

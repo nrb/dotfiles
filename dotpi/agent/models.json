@@ -1,0 +1,50 @@
+{
+  "providers": {
+    "openai": {
+      "baseUrl": "https://api.enmaas.devshift.net/v1"
+    },
+    "anthropic": {
+      "baseUrl": "https://api.enmaas.devshift.net",
+      "compat": {"supportsMidConvoToolChanges": false},
+      "modelOverrides": {
+        "claude-opus-5-5": {"compat": {"supportsStrictTools": false}},
+        "claude-haiku-5-5": {"compat": {"supportsStrictTools": false}}
+      }
+    },
+    "enmaas": {
+      "baseUrl": "https://api.enmaas.devshift.net/v1",
+      "api": "openai-completions",
+      "models": [{
+        "id": "rits/zai-org/glm-5-3",
+        "name": "GLM 5.3 (EnMaaS)",
+        "reasoning": true,
+        "input": ["text"],
+        "contextWindow": 1048576,
+        "maxTokens": 131072,
+        "cost": {"input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0},
+        "compat": {"supportsDeveloperRole": false},
+        "samplingParams": {"frequency_penalty": 0, "presence_penalty": 0}
+      },
+      {
+        "id": "rits/meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
+        "name": "Muse Spark Open (EnMaaS)",
+        "reasoning": true,
+        "input": ["text", "image"],
+        "contextWindow": 1048576,
+        "maxTokens": 131072,
+        "cost": {"input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0},
+        "compat": {"supportsDeveloperRole": false}
+      },
+      {
+        "id": "rits/thinkingmachines/Inkling-2-Small",
+        "name": "Inkling 2 Small (EnMaaS)",
+        "reasoning": true,
+        "input": ["text", "image"],
+        "contextWindow": 1048576,
+        "maxTokens": 1048576,
+        "cost": {"input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0},
+        "compat": {"supportsDeveloperRole": false}
+      }]
+    }
+  }
+}

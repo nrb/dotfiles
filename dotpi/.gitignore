@@ -6,3 +6,7 @@ agent/npm/
 
 # Session history
 agent/sessions/
+# Runtime model catalog cache
+agent/models-store.json
+# Runtime-installed extensions
+agent/extensions/
