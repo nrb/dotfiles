@@ -9,4 +9,5 @@ if [ -d $HOME/.dotfiles/.shellrc/zshrc.d ]; then
 fi
 
 # opencode
-export PATH=/Users/nbrubake/.opencode/bin:$PATH
+export PATH="/Users/nbrubake/.opencode/bin:$PATH"
+export PATH="/opt/homebrew/opt/sqlite/bin:$PATH"
