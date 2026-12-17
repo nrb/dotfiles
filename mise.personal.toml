@@ -1,0 +1,27 @@
+[tools]
+# Personal-only additions, layered on top of mise.toml when MISE_ENV=personal.
+docker-cli = "latest"
+swiftlint = "latest"
+
+[bootstrap.packages]
+# Personal-only counterparts of the old Brewfile.personal, on top of the
+# shared packages in mise.toml.
+"brew:aom" = "latest"
+"brew:cffi" = "latest"
+"brew:graphviz" = "latest"
+"brew:jpeg-xl" = "latest"
+"brew:libavif" = "latest"
+"brew:libraw" = "latest"
+"brew:nativefier" = "latest"
+"brew:netpbm" = "latest"
+"brew:openjpeg" = "latest"
+"brew:pngquant" = "latest"
+"brew:pycparser" = "latest"
+"brew:webp" = "latest"
+"mas:682658836"  = "latest" # GarageBand
+"mas:1555925018" = "latest" # Genki Arcade
+"mas:408981434"  = "latest" # iMovie
+"mas:409183694"  = "latest" # Keynote
+"mas:1480068668" = "latest" # Messenger
+"mas:409203825"  = "latest" # Numbers
+"mas:409201541"  = "latest" # Pages

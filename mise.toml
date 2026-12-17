@@ -1,0 +1,125 @@
+min_version = "2026.12.11"
+
+[settings]
+auto_update = true
+
+# Shared across the work and personal machines. Set MISE_ENV=work or
+# MISE_ENV=personal to layer mise.work.toml / mise.personal.toml on top.
+# The bootstrap sections below replace the old Brewfiles: `mise bootstrap`
+# installs these with brew, brew-cask and mas, and applies the macOS
+# defaults. Tools are installed from [tools].
+[tools]
+1password-cli = "latest"
+awscli = "latest"
+bat = "latest"
+fd = "latest"
+fzf = "latest"
+gh = "latest"
+golang = "latest"
+goreleaser = "latest"
+helm = "latest"
+hugo = "latest"
+jq = "latest"
+kind = "latest"
+mas = "latest"
+mockery = "latest"
+neovim = "latest"
+node = "latest"
+yarn = "latest"
+restic = "latest"
+ripgrep = "latest"
+rust = "latest"
+sonobuoy = "latest"
+starship = "latest"
+tilt = "latest"
+tmux = "latest"
+tree-sitter = "latest"
+
+[bootstrap.services.mise-history]
+builtin = "history-watch"
+
+# [bootstrap.packages] replaces the old Brewfile / Brewfile.work /
+# Brewfile.personal. mise installs these with brew, brew-cask and mas.
+# Packages that are mise tools live in [tools] instead.
+[bootstrap.packages]
+"brew:aspell" = "latest"
+"brew:carthage" = "latest"
+"brew:ghostscript" = "latest"
+"brew:git" = "latest"
+"brew:glib" = "latest"
+"brew:gnupg" = "latest"
+"brew:gnutls" = "latest"
+"brew:gpgme" = "latest"
+"brew:imagemagick" = "latest"
+"brew:libevent" = "latest"
+"brew:openconnect" = "latest"
+"brew:pv" = "latest"
+"brew:skopeo" = "latest"
+"brew:tree" = "latest"
+"brew:vim" = "latest"
+"brew:watch" = "latest"
+"brew:wget" = "latest"
+"brew:wimlib" = "latest"
+"brew:zsh" = "latest"
+"brew:zsh-history-substring-search" = "latest"
+"brew-cask:1password" = "latest"
+"brew-cask:alacritty" = "latest"
+"brew-cask:calibre" = "latest"
+"brew-cask:discord" = "latest"
+"brew-cask:firefox" = "latest"
+"brew-cask:font-inconsolata-nerd-font" = "latest"
+"brew-cask:font-ubuntu-mono-nerd-font" = "latest"
+"brew-cask:iterm2" = "latest"
+"brew-cask:launchbar" = "latest"
+"brew-cask:moom" = "latest"
+"brew-cask:obsidian" = "latest"
+"brew-cask:rectangle" = "latest"
+"brew-cask:unetbootin" = { appdir = "/Applications" }
+"brew-cask:vanilla" = "latest"
+"brew-cask:visual-studio-code" = "latest"
+"brew-cask:zoom" = "latest"
+"mas:1569813296" = "latest"  # 1Password for Safari
+"mas:975937182"  = "latest" # Fantastical
+"mas:803453959"  = "latest" # Slack
+"mas:497799835"  = "latest" # Xcode
+
+# Dock settings that have friendly names
+[bootstrap.settings.macos.dock]
+autohide = true
+orientation = "bottom"
+magnification = false
+tilesize = 64
+
+[bootstrap.settings.macos.finder]
+show_all_files = true
+
+[bootstrap.settings.macos.defaults."com.apple.dock"]
+"no-glass" = true
+"mineffect" = "scale"
+"launchanim" = false
+"show-process-indicators" = true
+
+[bootstrap.settings.macos.defaults."com.apple.finder"]
+"NewWindowTarget" = "PfLo"
+"NewWindowTargetPath" = "file://{{ env.HOME }}"
+"ShowExternalHardDrivesOnDesktop" = false
+"ShowHardDrivesOnDesktop" = false
+"ShowMountedServersOnDesktop" = false
+"ShowRemovableMediaOnDesktop" = false
+"_FXShowPosixPathInTitle" = true
+"EmptyTrashSecurely" = true
+
+[bootstrap.settings.macos.defaults."com.apple.universalaccess"]
+"reduceTransparency" = true
+
+[bootstrap.settings.macos.defaults."com.apple.desktopservices"]
+"DSDontWriteNetworkStores" = true
+
+[bootstrap.settings.macos.defaults."NSGlobalDomain"]
+"AppleShowAllExtensions" = true
+"NSAutomaticQuoteSubstitutionEnabled" = false
+"NSAutomaticDashSubstitutionEnabled" = false
+
+[bootstrap.settings.macos.defaults."com.apple.ActivityMonitor"]
+"OpenMainWindow" = true
+"ShowCategory" = 0

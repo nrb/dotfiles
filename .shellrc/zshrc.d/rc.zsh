@@ -63,6 +63,7 @@ alias evc="$EDITOR $HOME/.dotfiles/.vimrc"
 
 ## navigation shortcuts
 alias dots="$HOME/.dotfiles"
+alias qs='mise -C "$HOME/.dotfiles" run bootstrap'
 
 if [[ $UNAME == "Linux" ]]; then
     alias pbcopy='xclip -selection clipboard'
@@ -205,7 +206,19 @@ export PATH="$PNPM_HOME:$PATH"
 #
 export PATH="$PATH:/Applications/Obsidian.app/Contents/MacOS"
 
-eval "$(~/.local/bin/mise activate zsh)"
+# Activate mise if it's installed (via the mise.run installer or brew).
+if command -v mise > /dev/null; then
+  eval "$(mise activate zsh)"
+fi
+
+if [ -f /opt/homebrew/bin/op ]; then
+  source $HOME/.config/op/plugins.sh
+  gpg-connect-agent /bye &> /dev/null
+  if [ -f "/opt/homebrew/Cellar/gnupg/2.5.18/libexec/gpg-preset-passphrase" ]; then
+    echo "Unlock 1password to get preset gpg passphrase"
+    op item get --reveal 24h7muturizzkgikihu3wn7424  --fields label=password | /opt/homebrew/Cellar/gnupg/2.5.18/libexec/gpg-preset-passphrase --preset 14FE0E4D7BA23E63DD62EB28F732CFEE8FBB775
+  fi
+fi
 
 # pipx installed scripts
 export PATH="$PATH:/Users/nbrubake/.local/bin"
