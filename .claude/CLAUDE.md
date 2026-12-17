@@ -1,1 +1,1 @@
-@.codex/AGENTS.md
+@.config/opencode/AGENTS.md

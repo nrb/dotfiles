@@ -1,0 +1,6 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "plugins": [
+    "file:///Users/nbrubake/.config/opencode/plugins/orca-opencode-status-tui/tui.js"
+  ]
+}

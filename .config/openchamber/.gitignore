@@ -1,0 +1,6 @@
+chats/
+speech-models/
+projects/
+logs/
+*.log
+*.sqlite

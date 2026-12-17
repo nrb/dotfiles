@@ -1,0 +1,215 @@
+{
+  // OpenCode 2.x configuration for CI agent runs.
+  "$schema": "https://opencode.ai/config.json",
+  // Default to a capable open weights model which is currently heavily subsidized.
+  "model": "zai/glm-5.3",
+  // Sharing isn't implemented in V2 yet; keep it off by default when it lands because we often expect usage on private data
+  "share": "disabled",
+  // OpenCode has really good support for "subagents" which you should consider using.
+  // For example, a simple pattern is to include "ask @sol for architecture review" in your prompts.
+  // The latestPins-tracked model pins below are auto-bumped to the newest
+  // models.dev family member by `just models-apply` (patterns live in
+  // configs/models.json, opencode.latestPins); do not hand-edit those.
+  "agents": {
+    // Other open weights models
+    "muse-spark": { "model": "meta/muse-spark-open", "mode": "subagent" },
+    "inkling": { "model": "inkling/Inkling-2-Small", "mode": "subagent" },
+    // OpenAI models
+    "sol": {
+      "model": "openai/gpt-6.2-sol",
+      "mode": "subagent",
+    },
+    "luna": {
+      "model": "openai/gpt-6-luna",
+      "mode": "subagent",
+    },
+    "astra": { "model": "openai/gpt-6.2-astra", "mode": "subagent" },
+    // Gemini models
+    "flash": {
+      "model": "google/gemini-3.8-flash",
+      "mode": "subagent",
+    },
+    "argon": { "model": "google/gemini-4-argon", "mode": "subagent" },
+    "carbon": { "model": "google/gemini-4-carbon", "mode": "subagent" },
+    "hydrogen": { "model": "google/gemini-4-hydrogen", "mode": "subagent" },
+    "neon": { "model": "google/gemini-4-neon", "mode": "subagent" },
+    // Anthropic models
+    "sonnet": { "model": "anthropic/claude-sonnet-5-5", "mode": "subagent" },
+    "opus": { "model": "anthropic/claude-opus-5-5", "mode": "subagent" },
+  },
+  "providers": {
+    // The hosted open-weight models ride OpenCode's builtin models.dev
+    // catalog: the provider IDs below collide with catalog providers, so
+    // their models, capabilities, and packages come from the catalog merge,
+    // and each entry's "modelID" aliases the wire ID the EnMaaS gateway
+    // expects. This block is hand-maintained (not generated); limits are the
+    // gateway-verified values from docs/gateway.md, overriding the catalog's
+    // upstream defaults where they differ.
+    // Inkling 2 Small uses a local provider id rather than colliding with the
+    // models.dev "thinkingmachines" provider: that catalog entry keys ~40
+    // Tinker models, and a collision would merge all of them into the EnMaaS
+    // config. The package is pinned to the OpenAI-compatible runtime and the
+    // wire modelID aliases the EnMaaS gateway id.
+    "google": {
+      "package": "@opencode/ai/providers/openai-compatible",
+      "name": "Google (EnMaaS)",
+      "settings": {
+        "baseURL": "https://api.enmaas.devshift.net/v1",
+        "apiKey": "{env:ENMAAS_API_KEY}"
+      },
+      "env": [
+        "ENMAAS_API_KEY"
+      ]
+    },
+    "anthropic": {
+      "name": "Anthropic (EnMaaS)",
+      "settings": {
+        "baseURL": "https://api.enmaas.devshift.net/v1"
+      },
+      "env": [
+        "ENMAAS_API_KEY"
+      ],
+      "models": {
+        "claude-opus-5": {
+          "name": "Claude Opus 5",
+          "settings": {
+            "thinking": {
+              "type": "adaptive"
+            }
+          }
+        }
+      }
+    },
+    "openai": {
+      "name": "OpenAI (EnMaaS)",
+      "settings": {
+        "baseURL": "https://api.enmaas.devshift.net/v1"
+      },
+      "env": [
+        "ENMAAS_API_KEY"
+      ]
+    },
+    "enmaas": {
+      "package": "@opencode/ai/providers/openai-compatible",
+      "name": "EnMaaS",
+      "settings": {
+        "baseURL": "https://api.enmaas.devshift.net/v1"
+      },
+      "env": [
+        "ENMAAS_API_KEY"
+      ],
+      "models": {
+        "rits/zai-org/glm-5-3": {
+          "name": "GLM 5.3",
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          }
+        },
+        "rits/meta-models/Muse-Spark-Open-816B-A42B-NVFP4": {
+          "name": "Muse Spark Open",
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          }
+        },
+        "rits/thinkingmachines/Inkling-2-Small": {
+          "name": "Inkling 2 Small",
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          },
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        }
+      }
+    },
+    "enmaas-oai-gpt": {
+      "package": "@opencode/ai/providers/openai-compatible",
+      "name": "OpenAI GPT (EnMaaS)",
+      "settings": {
+        "baseURL": "https://api.enmaas.devshift.net/v1",
+        "apiKey": "{env:ENMAAS_API_KEY}"
+      },
+      "env": [
+        "ENMAAS_API_KEY"
+      ],
+      "models": {
+        "gpt-6.1-sol": {
+          "name": "GPT-6.1 Sol",
+          "limit": {
+            "context": 1050000,
+            "output": 128000
+          }
+        },
+        "gpt-6-sol": {
+          "name": "GPT-6 Sol",
+          "limit": {
+            "context": 1050000,
+            "output": 128000
+          }
+        },
+        "gpt-6.1-terra": {
+          "name": "GPT-6.1 Terra",
+          "limit": {
+            "context": 1050000,
+            "output": 128000
+          }
+        },
+        "gpt-6-astra": {
+          "name": "GPT-6 Astra",
+          "limit": {
+            "context": 1050000,
+            "output": 128000
+          }
+        },
+        "gpt-6-luna": {
+          "name": "GPT-6 Luna",
+          "limit": {
+            "context": 1050000,
+            "output": 128000
+          }
+        },
+        "gpt-5.6-sol": {
+          "name": "GPT-5.6 Sol",
+          "limit": {
+            "context": 1050000,
+            "output": 128000
+          }
+        },
+        "gpt-5.6-luna": {
+          "name": "GPT-5.6 Luna",
+          "limit": {
+            "context": 1050000,
+            "output": 128000
+          }
+        },
+        "gpt-5.3-codex": {
+          "name": "GPT-5.3 Codex",
+          "limit": {
+            "context": 400000,
+            "output": 128000
+          }
+        }
+      }
+    }
+  },
+  "mcp": {
+    "servers": {
+      "atlassian": {
+        "type": "remote",
+        "url": "https://mcp.atlassian.com/v2/mcp",
+        "disabled": false
+      }
+    }
+  }
+}
+

@@ -1,0 +1,240 @@
+{
+  "desktopSplashColors": {
+    "bgLight": "#fcf5d7",
+    "fgLight": "#2e2a23",
+    "bgDark": "#1f1e1d",
+    "fgDark": "#f8f7f3"
+  },
+  "securityScopedBookmarks": [],
+  "desktopLocalPort": 57123,
+  "homeDirectory": "/Users/nbrubake",
+  "desktopWindowState": {
+    "x": -1,
+    "y": 33,
+    "width": 1341,
+    "height": 946,
+    "maximized": false,
+    "fullscreen": false,
+    "boundsSource": "normal"
+  },
+  "desktopHosts": [],
+  "desktopDefaultHostId": "local",
+  "desktopInitialHostChoiceCompleted": true,
+  "lastDirectory": "/Users/nbrubake/projects/work/cluster-api-provider-aws",
+  "projects": [
+    {
+      "id": "path_L1VzZXJzL25icnViYWtlL3Byb2plY3RzL3dvcmsvY2x1c3Rlci1hcGk",
+      "path": "/Users/nbrubake/projects/work/cluster-api",
+      "label": "cluster-api",
+      "color": "#12a594",
+      "addedAt": 1796928067069,
+      "lastOpenedAt": 1796928067070,
+      "labelSource": "auto",
+      "sidebarCollapsed": true
+    },
+    {
+      "id": "path_L1VzZXJzL25icnViYWtlL3Byb2plY3RzL3dvcmsvYXp1cmUtc2VydmljZS1vcGVyYXRvcg",
+      "path": "/Users/nbrubake/projects/work/azure-service-operator",
+      "label": "azure-service-operator",
+      "color": "#8e4ec6",
+      "addedAt": 1796928073984,
+      "lastOpenedAt": 1796928073984,
+      "labelSource": "auto",
+      "sidebarCollapsed": true
+    },
+    {
+      "id": "path_L1VzZXJzL25icnViYWtlL3Byb2plY3RzL3dvcmsvY2x1c3Rlci1hcGktcHJvdmlkZXItYXdz",
+      "path": "/Users/nbrubake/projects/work/cluster-api-provider-aws",
+      "label": "cluster-api-provider-aws",
+      "color": "#f76b15",
+      "addedAt": 1796928078934,
+      "lastOpenedAt": 1796928078934,
+      "labelSource": "auto",
+      "sidebarCollapsed": true
+    },
+    {
+      "id": "path_L1VzZXJzL25icnViYWtlL3Byb2plY3RzL3dvcmsvcmVsZWFzZQ",
+      "path": "/Users/nbrubake/projects/work/release",
+      "label": "release",
+      "color": "#e5484d",
+      "addedAt": 1796928091444,
+      "lastOpenedAt": 1796928091445,
+      "labelSource": "auto",
+      "sidebarCollapsed": true
+    },
+    {
+      "id": "path_L1VzZXJzL25icnViYWtlL3Byb2plY3RzL3dvcmsva3ViZXJuZXRlcy1hdXRvc2NhbGVyL2t1YmVybmV0ZXMtYXV0b3NjYWxlcg",
+      "path": "/Users/nbrubake/projects/work/kubernetes-autoscaler/kubernetes-autoscaler",
+      "label": "kubernetes-autoscaler",
+      "color": "#3e63dd",
+      "addedAt": 1797535814915,
+      "lastOpenedAt": 1797535814927,
+      "labelSource": "auto"
+    }
+  ],
+  "activeProjectId": "path_L1VzZXJzL25icnViYWtlL3Byb2plY3RzL3dvcmsvY2x1c3Rlci1hcGktcHJvdmlkZXItYXdz",
+  "agentWorkflowToolEnabled": true,
+  "agentActionsToolEnabled": true,
+  "agentMemoryToolEnabled": true,
+  "agentMemoryDreamingEnabled": true,
+  "agentUsageToolEnabled": true,
+  "desktopQuakeModeEnabled": true,
+  "mergedWorktreeCleanupEnabled": true,
+  "desktopContextWindow": {
+    "owners": [],
+    "bounds": {
+      "x": 269,
+      "y": 254,
+      "width": 1280,
+      "height": 800,
+      "maximized": false,
+      "fullscreen": false,
+      "boundsSource": "normal"
+    }
+  },
+  "lightThemeId": "openchamber-light",
+  "darkThemeId": "openchamber-dark",
+  "notifyOnSubtasks": true,
+  "notifyOnCompletion": true,
+  "notifyOnPullRequests": true,
+  "notifyOnError": true,
+  "notifyOnQuestion": true,
+  "notifyOnWorkDone": false,
+  "notifyOnWaitingOnYou": false,
+  "notificationTemplates": {
+    "completion": {
+      "title": "",
+      "message": ""
+    },
+    "error": {
+      "title": "",
+      "message": ""
+    },
+    "question": {
+      "title": "",
+      "message": ""
+    },
+    "subtask": {
+      "title": "",
+      "message": ""
+    },
+    "workDone": {
+      "title": "",
+      "message": ""
+    },
+    "waitingOnYou": {
+      "title": "",
+      "message": ""
+    }
+  },
+  "themeVariant": "dark",
+  "fileEditorKeymap": "vim",
+  "defaultModel": "inkling/Inkling-2-Small",
+  "favoriteModels": [
+    {
+      "providerID": "enmaas",
+      "modelID": "rits/zai-org/glm-5-3"
+    },
+    {
+      "providerID": "enmaas",
+      "modelID": "rits/meta-models/Muse-Spark-Open-816B-A42B-NVFP4"
+    },
+    {
+      "providerID": "enmaas",
+      "modelID": "rits/thinkingmachines/Inkling-2-Small"
+    },
+    {
+      "providerID": "anthropic",
+      "modelID": "claude-opus-5"
+    },
+    {
+      "providerID": "google",
+      "modelID": "gemini-3.8-flash"
+    }
+  ],
+  "recentModels": [
+    {
+      "providerID": "enmaas",
+      "modelID": "rits/thinkingmachines/Inkling-2-Small"
+    },
+    {
+      "providerID": "inkling",
+      "modelID": "Inkling-2-Small"
+    }
+  ],
+  "hiddenModels": [],
+  "collapsedModelProviders": [],
+  "customProviderIcons": {},
+  "recentAgents": [
+    "build",
+    "plan"
+  ],
+  "favoriteAgents": [],
+  "recentEfforts": {
+    "inkling/Inkling-2-Small": [
+      "default"
+    ],
+    "enmaas/rits/thinkingmachines/Inkling-2-Small": [
+      "default"
+    ]
+  },
+  "lastUsedEfforts": {
+    "inkling/Inkling-2-Small": null,
+    "enmaas/rits/thinkingmachines/Inkling-2-Small": null
+  },
+  "chatsDefaultModel": "inkling/Inkling-2-Small",
+  "sessionCostAlertsEnabled": true,
+  "gitChangesViewMode": "tree",
+  "gitmojiEnabled": true,
+  "filesViewShowGitignored": false,
+  "workStatusPanelEnabled": false,
+  "lastSelectedModel": "enmaas/rits/thinkingmachines/Inkling-2-Small",
+  "draftStarters": [
+    {
+      "type": "command",
+      "name": "explore"
+    },
+    {
+      "type": "command",
+      "name": "debug"
+    },
+    {
+      "type": "command",
+      "name": "review"
+    },
+    {
+      "type": "command",
+      "name": "plan-feature"
+    },
+    {
+      "type": "command",
+      "name": "catch-up"
+    },
+    {
+      "type": "command",
+      "name": "weigh"
+    },
+    {
+      "type": "command",
+      "name": "craft-goal"
+    },
+    {
+      "type": "command",
+      "name": "schedule-task"
+    },
+    {
+      "type": "command",
+      "name": "new-extension"
+    },
+    {
+      "type": "skill",
+      "name": "OpenCode"
+    },
+    {
+      "type": "skill",
+      "name": "openchamber-extensions"
+    }
+  ],
+  "draftStartersCraftGoalAdded": true,
+  "draftStartersScheduleTaskAdded": true
+}
