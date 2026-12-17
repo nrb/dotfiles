@@ -1,0 +1,5 @@
+*
+
+!.gitignore
+!ssh/
+!ssh/agent.toml
