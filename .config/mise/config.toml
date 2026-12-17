@@ -24,7 +24,6 @@ show_all_files = true
 
 [bootstrap.macos.defaults."com.apple.finder"]
 "NewWindowTarget" = "PfLo"
-"NewWindowTargetPath" = "file://${HOME}"
 "ShowExternalHardDrivesOnDesktop" = false
 "ShowHardDrivesOnDesktop" = false
 "ShowMountedServersOnDesktop" = false
@@ -32,21 +31,22 @@ show_all_files = true
 "_FXShowPosixPathInTitle" = true
 "EmptyTrashSecurely" = true
 
-[bootstrap.macos.defaults]
-"com.apple.universalaccess.reduceTransparency" = true
-"com.apple.desktopservices DSDontWriteNetworkStores" = true
-"NSGlobalDomain.AppleShowAllExtensions" = true
-"com.apple.ActivityMonitor.OpenMainWindow" = true
-"com.apple.ActivityMonitor.ShowCategory" = 0
-"NSGlobalDomain.NSAutomaticQuoteSubstitutionEnabled" = false
-"NSGlobalDomain.NSAutomaticDashSubstitutionEnabled" = false
+[bootstrap.macos.defaults."com.apple.universalaccess"]
+"reduceTransparency" = true
+
+[bootstrap.macos.defaults."com.apple.desktopservices"]
+"DSDontWriteNetworkStores" = true
+
+[bootstrap.macos.defaults."NSGlobalDomain"]
+"AppleShowAllExtensions" = true
+"NSAutomaticQuoteSubstitutionEnabled" = false
+"NSAutomaticDashSubstitutionEnabled" = false
+
+[bootstrap.macos.defaults."com.apple.ActivityMonitor"]
+"OpenMainWindow" = true
+"ShowCategory" = 0
 
 [bootstrap.packages]
-"brew:homebrew/bundle" = "latest"
-"brew:homebrew/cask-fonts" = "latest"
-"brew:playcover/playcover" = "latest"
-"brew:tilt-dev/tap" = "latest"
-"brew:vektra/tap" = "latest"
 "brew:aspell" = "latest"
 "brew:awscli" = "latest"
 "brew:bat" = "latest"
@@ -54,7 +54,6 @@ show_all_files = true
 "brew:libevent" = "latest"
 "brew:gnutls" = "latest"
 "brew:tree-sitter" = "latest"
-"brew:cask" = "latest"
 "brew:docker" = "latest"
 "brew:fd" = "latest"
 "brew:gh" = "latest"
@@ -72,7 +71,6 @@ show_all_files = true
 "brew:kind" = "latest"
 "brew:mas" = "latest"
 "brew:node" = "latest"
-"brew:nativefier" = "latest"
 "brew:neovim" = "latest"
 "brew:openconnect" = "latest"
 "brew:pv" = "latest"
@@ -105,21 +103,19 @@ show_all_files = true
 "brew-cask:launchbar" = "latest"
 "brew-cask:moom" = "latest"
 "brew-cask:obsidian" = "latest"
-"brew-cask:playcover-nightly" = "latest"
 "brew-cask:rectangle" = "latest"
 "brew-cask:unetbootin" = "latest"
 "brew-cask:vanilla" = "latest"
 "brew-cask:visual-studio-code" = "latest"
-"brew-cask:vmware-fusion" = "latest"
 "brew-cask:zoom" = "latest"
 "mas:1569813296" = "latest"  # 1Password for Safari
 "mas:975937182"   = "latest" # Fantastical
-"mas:682658836"   = "latest" # GarageBand"
-"mas:1555925018"  = "latest" # Genki Arcade"
-"mas:408981434"   = "latest" # iMovie"
-"mas:409183694"   = "latest" # Keynote"
-"mas:1480068668"  = "latest" # Messenger"
-"mas:409203825"   = "latest" # Numbers"
-"mas:409201541"   = "latest" # Pages"
-"mas:803453959"   = "latest" # Slack"
-"mas:497799835"   = "latest" # Xcode"
+"mas:682658836"   = "latest" # GarageBand
+"mas:1555925018"  = "latest" # Genki Arcade
+"mas:408981434"   = "latest" # iMovie
+"mas:409183694"   = "latest" # Keynote
+"mas:1480068668"  = "latest" # Messenger
+"mas:409203825"   = "latest" # Numbers
+"mas:409201541"   = "latest" # Pages
+"mas:803453959"   = "latest" # Slack
+"mas:497799835"   = "latest" # Xcode
