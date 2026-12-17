@@ -1,0 +1,12 @@
+#!/usr/bin/env zsh
+set -e
+
+SCRIPT_DIR=${0:A:h}
+DOTFILES_DIR=${SCRIPT_DIR:h}
+IMAGE_NAME="dotfiles"
+
+podman build -t "$IMAGE_NAME" "$DOTFILES_DIR"
+
+if [[ $1 == "--exec" || $1 == "-e" ]]; then
+    podman run --rm -it "$IMAGE_NAME" zsh
+fi
