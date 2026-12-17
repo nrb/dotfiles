@@ -1,75 +1,93 @@
-README (aka WTF is this?!?!)
-============================
+README
+======
 
-This is a default set of confs that can be modified by you.  Have fun!
+This repo holds the configuration for my shell, editor and tools.
+[mise](https://mise.jdx.dev) manages the tool versions and, on macOS, the
+packages and OS defaults, so setting up a machine is mostly `osx_setup`
+and waiting.
 
 Contents
 --------
 
 Here is a list of all the files and a brief explanation of what they do.
 
+`.finicky.js`
+>    Finicky browser routing rules
 
-`.ackrc`
->    Setup some new types for ack.  Add to existing types (mainly Plone)
+`.gitconfig`
+>    Git defaults.  Includes `gitconfig.work` for the work machine's identity
 
-`.bash_profile`
->    Bash shell login code
-
-`.bashrc`
->    Bash interactive shell setup
-
-`.commonenv`
->    Common environment settings between Bash and ZSH
-
-`.commonfuncs`
->    Common functions used between Bash and ZSH
-
-`.commonprofile`
->    Common login code for Bash and ZSH.  This includes code to `svn up` on
->    each login so that the profile settings stay up-to-date
-
-`.commonrc`
->    Common interactive shell setup for Bash and ZSH. This contains all my 
->    aliases
-   
 `.inputrc`
->    Readline configuration.  Sets up all my command lines with vi :)
+>    Readline configuration.  Sets up all my command lines with vim mappings
 
-`.pystartup`
->    Interactive Python interpreter startup code.  I use it to initialize 
->    rlcompleter2 or readline with tab completion.
+`.pdbrc.py`
+>    Interactive Python debugger startup code
 
-`.screenrc`
->    Settings for screen
+`.shellrc/zshrc.d/`
+>    The real ZSH configuration.  `env.zsh` sets PATH and environment
+>    variables (including picking `MISE_ENV=work` on the work machine),
+>    `rc.zsh` is the interactive setup, and `extras.zsh` holds optional
+>    extras (currently minikube's docker-env)
 
-`.vimrc`
->    VIM settings
+`.tmux.conf`
+>    tmux settings
 
-`.zprofile`
->    ZSH shell login code
-
-`.zshenv`
->    ZSH environment setup.  This includes an awesome PATH setup routine :)
-
-`.zshprompt`
->    My default ZSH prompt.  It's a modified version of [Phil's Prompt](http://aperiodic.net/phil/prompt)
-
-`.zshprompt_simple`
->    A simple version of my prompt that will work when the enhanced
->    characters are not available
+`.vimrc` and `.vim/`
+>    VIM settings and plugins
 
 `.zshrc`
->    ZSH interactive shell code
+>    Entry point; sources everything in `.shellrc/zshrc.d/`
 
-`config`
->    My default .subversion/config setup.  I wish I could set these defaults
->    on the server :(
+`.gnupg/`
+>    GPG configuration, including the agent setup used to preset the
+>    signing-key passphrase from 1Password
+
+`.ssh/`
+>    SSH client configuration (uses the 1Password agent)
+
+`.claude/`
+>    Claude Code settings
+
+`.config/`
+>    Per-application configuration: alacritty, Code, gh, nvim, op, starship
+
+`.pi/` and `dotpi/`
+>    Pi agent configuration
+
+`bin/`
+>    Helper scripts
+
+`zshscripts/`
+>    Zsh helper scripts (history search)
+
+`linux_only/`
+>    Linux (X11/openbox/tint2) specific configuration
+
+`gruvbox-dark.itermcolors`, `iterm.json`
+>    iTerm2 color scheme and settings
+
+`vscode_extensions`
+>    VS Code extension list
+
+`mise.toml`
+>    Shared mise configuration: tool versions in `[tools]`, host packages
+>    in `[bootstrap.packages]` (brew, brew-cask, mas) and macOS preferences
+>    in `[bootstrap.settings.macos]`.  Applied with `mise bootstrap`
+
+`mise.work.toml` and `mise.personal.toml`
+>    Per-machine overlays, selected with `MISE_ENV` (`work` or `personal`).
+>    Layered on top of `mise.toml`; add machine-specific tools, packages
+>    and the work-only VS Code extension hook here
 
 `mise-tasks/bootstrap`
 >    A mise file task that aids in setting up these conf files on every server.
 >    It symlinks all the conf files in this repo and gives you feedback as to
->    what it's linked and what was 'in the way'. Run it with `mise run bootstrap`
->    (or the shorthand `mise bootstrap`).
+>    what it's linked and what was 'in the way'. Run it with `mise run bootstrap`.
+>    The repo's `mise.toml` (plus `mise.work.toml` / `mise.personal.toml`)
+>    is symlinked into `~/.config/mise/`, so tools, packages and macOS
+>    defaults are then available everywhere. On a fresh machine,
+>    `mise bootstrap` applies them: packages (brew, brew-cask, mas), tools,
+>    and the macOS settings in `[bootstrap.settings.macos]`.
 
 `osx_setup`
 >    A shell script that configures OS X preferences, and installs programs from Homebrew
@@ -77,64 +95,42 @@ Here is a list of all the files and a brief explanation of what they do.
 Usage in the wild
 -----------------
 
-Here is how I typically set up my shell on a new system.  This is assuming
-subversion is available.  You could do something similar with git, but I 
-haven't messed with that yet.
+On a new Mac, clone the repo and run `osx_setup`. It installs XCode
+command line tools, Homebrew, mise and the dotfiles themselves, then runs
+`mise bootstrap` (with `MISE_ENV=work` on the work machine), which applies
+everything the mise config declares.
 
-    $ svn co https://repo/path/to/dotfiles/trunk .dotfiles
-    $ cd .dotfiles && mise run bootstrap
-    linking .screenrc
-    linking .vimrc
-    linking .zshenv
-    linking .zshprompt
-    linking .zshprompt_simple
-    linking .zshrc
-    linking .inputrc
-    linking .bash_profile
-    linking .bashrc
-    linking .commonrc
-    linking .commonenv
-    linking .commonprofile
-    Remove /home/clayton/.subversion/config so that it can be linked
-    linking .pystartup
+    $ git clone --recurse-submodules https://github.com/nrb/dotfiles.git ~/.dotfiles
+    $ ~/.dotfiles/osx_setup
 
-Notice that it says the .subversion/config is in the way.  So let's fix that.
+On a Linux box there is no setup script yet. Do it by hand:
 
-    $ rm .subversion/config
+    $ git clone https://github.com/nrb/dotfiles ~/.dotfiles
+    $ cd ~/.dotfiles
     $ mise run bootstrap
-    linking config
+    linking .gitconfig
+    linking .inputrc
+    linking .tmux.conf
+    linking .vimrc
+    linking .zshrc
+    ...
 
-Now we are all set.  Next time we log in the confs will be updated so that any
-new changes are added.
+Now we are all set.  When you pull the latest changes, re-link anything
+new with:
 
-    $ ssh some-machine
-    
-    dotfiles updated:
-    U .dotfiles/.bashrc
-    At revision 10712.
-    
+    $ dots && git pull
     $ qs
 
-Since `qs` is an alias for `mise run bootstrap` the latest confs are in
-place.
+Since `qs` is an alias for `mise -C "$HOME/.dotfiles" run bootstrap`, the
+latest confs are in place.
 
 If you ever want to remove all the symlinks you can use the `bootstrap` task
 by passing it the `remove` argument (or `cleanup` to also remove the files
 and directories it created that aren't under version control)
 
     $ mise run bootstrap -- remove
-    Unlinked /home/clayton/.screenrc
-    Unlinked /home/clayton/.vimrc
-    Unlinked /home/clayton/.zshenv
-    Unlinked /home/clayton/.zshprompt
-    Unlinked /home/clayton/.zshprompt_simple
-    Unlinked /home/clayton/.zshrc
-    Unlinked /home/clayton/.inputrc
-    Unlinked /home/clayton/.bash_profile
-    Unlinked /home/clayton/.bashrc
-    Unlinked /home/clayton/.commonrc
-    Unlinked /home/clayton/.commonenv
-    Unlinked /home/clayton/.commonprofile
-    Unlinked /home/clayton/.commonfuncs
-    Unlinked /home/clayton/.subversion/config
-    Unlinked /home/clayton/.pystartup
+    Unlinked /home/you/.gitconfig
+    Unlinked /home/you/.inputrc
+    Unlinked /home/you/.tmux.conf
+    Unlinked /home/you/.vimrc
+    Unlinked /home/you/.zshrc
