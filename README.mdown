@@ -90,7 +90,9 @@ Here is a list of all the files and a brief explanation of what they do.
 >    and the macOS settings in `[bootstrap.settings.macos]`.
 
 `osx_setup`
->    A shell script that configures OS X preferences, and installs programs from Homebrew
+>    A shell script that configures OS X preferences and sets up a new Mac:
+>    Homebrew, mise (via the mise.run installer), the dotfiles, then
+>    `mise bootstrap` for packages, tools and macOS defaults
 
 Usage in the wild
 -----------------

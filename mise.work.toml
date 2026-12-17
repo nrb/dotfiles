@@ -18,3 +18,34 @@ task = "latest"
 terraform = "latest"
 wtfutil = "latest"
 yq = "latest"
+
+[bootstrap.packages]
+# Work-only counterparts of the old Brewfile.work, on top of the shared
+# packages in mise.toml.
+# universal-ctags comes from homebrew-core; the HEAD build from
+# universal-ctags/universal-ctags can't be expressed here.
+# postgresql@14 lost brew bundle's restart_service: :changed behavior;
+# run `brew services start postgresql@14` once after bootstrapping.
+"brew:bash" = "latest"
+"brew:docutils" = "latest"
+"brew:gawk" = "latest"
+"brew:gotags" = "latest"
+"brew:htop" = "latest"
+"brew:libarchive" = "latest"
+"brew:pinentry-mac" = "latest"
+"brew:postgresql@14" = "latest"
+"brew:qemu" = "latest"
+"brew:six" = "latest"
+"brew:universal-ctags" = "latest"
+"brew:vfkit" = "latest"
+"brew-cask:finicky" = "latest"
+"brew-cask:google-cloud-sdk" = "latest"
+"brew-cask:hiddenbar" = "latest"
+"brew-cask:podman-desktop" = "latest"
+"brew-cask:swiftdefaultappsprefpane" = "latest"
+
+# brew bundle used to install these VS Code extensions. mise has no built-in
+# VS Code package manager, so install them idempotently at the end of
+# `mise bootstrap` when the `code` CLI is available.
+[bootstrap.hooks]
+final = 'if command -v code > /dev/null; then for ext in 766b.go-outliner golang.go ms-vsliveshare.vsliveshare msyrus.go-doc sainnhe.gruvbox-material vscodevim.vim; do code --install-extension "$ext" || echo "failed to install $ext"; done; else echo "code CLI not on PATH; skipping VS Code extensions"; fi'

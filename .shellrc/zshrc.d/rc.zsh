@@ -63,6 +63,7 @@ alias evc="$EDITOR $HOME/.dotfiles/.vimrc"
 
 ## navigation shortcuts
 alias dots="$HOME/.dotfiles"
+alias qs='mise -C "$HOME/.dotfiles" run bootstrap'
 
 if [[ $UNAME == "Linux" ]]; then
     alias pbcopy='xclip -selection clipboard'

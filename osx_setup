@@ -31,8 +31,9 @@ function cloneDotfiles() {
 
 function installNvimPlugins() {
     # vim-plug is downloaded in the nvim init.vim file
-    # Run plugin installation, then exit
-    nvim -i NONE +PlugInstall +qa
+    # Run plugin installation, then exit.
+    # mise tools aren't on PATH in this script, so go through `mise exec`.
+    mise exec -- nvim -i NONE +PlugInstall +qa
 }
 
 function installHomebrew() {
@@ -46,17 +47,43 @@ function installHomebrew() {
     brew doctor
 }
 
-function installPrograms() {
-    usefile="personal"
-    if [ "$USER" == "nbrubake" ]; then
-       usefile="work"
+function installMise() {
+    if command -v mise > /dev/null; then
+        echo "!! mise already installed."
+        return
     fi
-    brew bundle --file Brewfile.$usefile
+    echo "!! Installing mise"
+    curl https://mise.run | sh
+    export PATH="$HOME/.local/bin:$PATH"
+}
+
+function installDockutil() {
     # The swift version of dockutil isn't in homebrew, so download it and install it to our home folder so we don't need sudo.
     echo "! Installing dockutil"
     curl -Lk https://github.com/kcrawford/dockutil/releases/download/3.0.2/dockutil-3.0.2.pkg --silent --output /tmp/dockutil.pkg
     installer -pkg /tmp/dockutil.pkg -target CurrentUserHomeDirectory
     rm /tmp/dockutil.pkg
+}
+
+function linkDotfiles() {
+    # Symlink the dotfiles (including the mise config into ~/.config/mise/)
+    # before installing anything, so `mise bootstrap` sees the global config.
+    # Run from a neutral cwd afterwards so the repo's mise.toml isn't picked
+    # up as an untrusted project config.
+    bash "$HOME/.dotfiles/mise-tasks/bootstrap"
+    cd "$HOME"
+}
+
+function runBootstrap() {
+    # mise picks the env overlay the same way the old Brewfile split worked:
+    # $USER == nbrubake is the work machine.
+    useenv="personal"
+    if [ "$USER" == "nbrubake" ]; then
+       useenv="work"
+    fi
+    # cwd is $HOME (set by linkDotfiles): the dotfiles repo's mise.toml is
+    # not a project config here.
+    MISE_ENV="$useenv" mise bootstrap
 }
 
 function cleanDockIcons() {
@@ -69,52 +96,24 @@ function cleanDockIcons() {
 # A nice defaults command reference:
 # http://rixstep.com/2/20060901,00.shtml
 function configureDock() {
-    echo "! Dock to 2D"
-    defaults write com.apple.dock no-glass -boolean YES
-    echo "! Dock to bottom corner"
+    # The dock's other settings (no-glass, mineffect, autohide, orientation,
+    # magnification, tilesize, indicators, launch animation) live in
+    # [bootstrap.settings.macos.dock] and [bootstrap.settings.macos.defaults]
+    # in mise.toml, applied by `mise bootstrap`. mise doesn't restart apps,
+    # so bounce the Dock here after bootstrap has run.
+    echo "! Dock pinning to the end"
     defaults write com.apple.dock pinning -string end
-    echo "! Disabling dock transparency"
-    defaults write com.apple.universalaccess reduceTransparency -bool true
-    echo "! Use the scale effect to minimize"
-    defaults write com.apple.dock mineffect scale
-    echo "! Put dock on the right of the screen."
-    defaults write com.apple.dock orientation -string right;
-    if [[ $(defaults read com.apple.dock magnification 2> /dev/null) == 0 ]]
-    then
-        echo "! Turn off dock zoom"
-        defaults delete com.apple.dock magnification;
-    fi
-    echo "! Show indicator lights in the dock"
-    defaults write com.apple.dock show-process-indicators -bool true
-    echo "! Disable dock launch animation"
-    defaults write com.apple.dock launchanim -bool false
-    echo "! Automatically show/hide the dock"
-    defaults write com.apple.dock autohide -bool true
     echo "! Restarting Dock"
 
     killall Dock;
 }
 
 function configureFinder() {
-    echo "! Set home dir as default path for new windows."
-    defaults write com.apple.finder NewWindowTarget -string "PfLo"
-    defaults write com.apple.finder NewWindowTargetPath -string "file://${HOME}"
-    echo "! Hiding media from the desktop"
-    defaults write com.apple.finder ShowExternalHardDrivesOnDesktop -bool false
-    defaults write com.apple.finder ShowHardDrivesOnDesktop -bool false
-    defaults write com.apple.finder ShowMountedServersOnDesktop -bool false
-    defaults write com.apple.finder ShowRemovableMediaOnDesktop -bool false
-    echo "! Showing full posix path in Finder window title."
-    defaults write com.apple.finder _FXShowPosixPathInTitle -bool true
-    echo "! Disabling .DS_Store files on network volumes."
-    defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true
-    echo "! Empty Trash securely by default"
-    defaults write com.apple.finder EmptyTrashSecurely -bool true
+    # The Finder window/display settings live in [bootstrap.settings.macos.finder]
+    # and [bootstrap.settings.macos.defaults] in mise.toml, applied by
+    # `mise bootstrap`. mise doesn't restart apps, so bounce the Finder here.
     echo "! Showing the ~/Library"
     chflags nohidden ~/Library
-    echo "! Show all file extensions"
-    defaults write NSGlobalDomain AppleShowAllExtensions -bool true
-    
     echo "! Enabling snap-to-grid for icon views"
     /usr/libexec/PlistBuddy -c "Set :DesktopViewSettings:IconViewSettings:arrangeBy grid" ~/Library/Preferences/com.apple.finder.plist
     /usr/libexec/PlistBuddy -c "Set :FK_StandardViewSettings:IconViewSettings:arrangeBy grid" ~/Library/Preferences/com.apple.finder.plist
@@ -147,12 +146,6 @@ function configureNightShift() {
     sudo killall corebrightnessd
 }
 
-function installMiseStuff() {
-    # Tool versions live in mise.toml/mise.$MISE_ENV.toml (symlinked by
-    # `mise run bootstrap` to ~/.config/mise/), so just install from those.
-    mise install
-}
-
 function main() {
     if ! [[ "$OSTYPE" =~ ^darwin ]];
     then
@@ -160,29 +153,18 @@ function main() {
         exit 1
     fi
     installDevTools
-    cloneDotfiles
     installHomebrew
-    installPrograms
+    installMise
+    cloneDotfiles
+    linkDotfiles
+    runBootstrap
+    installDockutil
     installNvimPlugins
-    installMiseStuff
 
     configureDock
     cleanDockIcons
     configureFinder
     configureNightShift
-    
-    echo "! Configuring Activity Monitor"
-    # Show the main window when launching Activity Monitor
-    defaults write com.apple.ActivityMonitor OpenMainWindow -bool true
-
-    # Show all processes in Activity Monitor
-    defaults write com.apple.ActivityMonitor ShowCategory -int 0
-    
-    # Disable smart quotes as they’re annoying when typing code
-    defaults write NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled -bool false
-
-    # Disable smart dashes as they’re annoying when typing code
-    defaults write NSGlobalDomain NSAutomaticDashSubstitutionEnabled -bool false
 
     # Prettier fonts, per alacritty docs.
     defaults write -g AppleFontSmoothing -int 0

@@ -1,0 +1,37 @@
+# mise.toml
+
+[dotfiles]
+# 1. Replicate your `for actual_dotfile in ${dotfiles_loc}/.*` loop
+# Note: Exclude `.config` here so mise doesn't symlink the entire ~/.config folder,
+# allowing you to manage individual files inside ~/.config below.
+"~" = { source = ".", mode = "symlink-each", include = [".*"], exclude = [".git", ".gitmodules", ".gitignore", ".DS_Store", ".config", ".codex"] }
+
+# 2. Specific nested files & custom-named mappings from create_links.sh
+"~/.config/alacritty/alacritty.yml" = { source = ".config/alacritty/alacritty.yml" }
+"~/.config/Code/User/settings.json" = { source = ".config/Code/User/settings.json" }
+"~/.config/nvim/init.vim" = { source = ".config/nvim/init.vim" }
+"~/.pi" = { source = "dotpi" }
+"~/.codex/RTK.md" = { source = ".codex/RTK.md" }
+"~/.codex/hooks.json" = { source = ".codex/hooks.json" }
+"~/.codex/config.toml" = { source = ".codex/config.toml" }
+
+# Optional: Also link your root bin/ folder if you want ~/bin managed
+# "~/bin" = { source = "bin" }
+
+# 3. Run your directory creation & file touching during `mise bootstrap`
+[bootstrap]
+run = "mise run setup-dirs"
+
+[tasks.setup-dirs]
+description = "Create untracked directories and history/extras files"
+run = """
+mkdir -p "$HOME/bin" "$HOME/.backup/vim/swap" "$HOME/projects/work" "$HOME/projects/personal"
+chmod 700 "$HOME/bin" "$HOME/.backup" "$HOME/.backup/vim/swap"
+
+for f in .zsh_history .bash_history .zshextras .zshenv_extras .bash_extras; do
+  if [ ! -e "$HOME/$f" ]; then
+    touch "$HOME/$f"
+    chmod 600 "$HOME/$f"
+  fi
+done
+"""
