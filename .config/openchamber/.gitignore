@@ -1,6 +1,15 @@
-chats/
-speech-models/
-projects/
-logs/
-*.log
-*.sqlite
+# Ignore everything in this directory by default
+*
+
+# Allowlist the gitignore itself and safe config files
+!.gitignore
+!preferences.json
+!settings.json
+
+# Allowlist custom themes
+!themes/
+!themes/**
+
+# Optional: allowlist custom extensions (comment out if managed externally)
+!extensions/
+!extensions/**
