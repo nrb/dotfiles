@@ -147,10 +147,10 @@ function configureNightShift() {
     sudo killall corebrightnessd
 }
 
-function installAsdfStuff() {
-    # Eventually this might be an array, but not right now
-    asdf plugin add golang
-    asdf install golang latest
+function installMiseStuff() {
+    # Tool versions live in mise.toml/mise.$MISE_ENV.toml (symlinked by
+    # `mise run bootstrap` to ~/.config/mise/), so just install from those.
+    mise install
 }
 
 function main() {
@@ -164,7 +164,7 @@ function main() {
     installHomebrew
     installPrograms
     installNvimPlugins
-    installAsdfStuff
+    installMiseStuff
 
     configureDock
     cleanDockIcons

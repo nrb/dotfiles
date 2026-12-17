@@ -67,7 +67,7 @@ rationalize-path fpath
 
 # Set our PATH up
 # Make sure homebrew is in there for the EDITOR check
-PATH=$HOME/bin:$HOME/.local/bin:${ASDF_DATA_DIR:-$HOME/.asdf}/shims:/usr/local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/nbrubake/Library/Python/3.11/bin:$PATH
+PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/nbrubake/Library/Python/3.11/bin:$PATH
 
 # Enable a few things for less (This will also apply to man)
 #   * turn off case sensitive search (-I)
@@ -100,6 +100,14 @@ export P=~/projects
 
 if [ -f /opt/homebrew/bin/brew ]; then
 	eval "$(/opt/homebrew/bin/brew shellenv)"
+fi
+
+# Select which mise.<env>.toml overlay (see ~/.dotfiles/mise.toml) applies on
+# top of the shared mise.toml tools, mirroring osx_setup's Brewfile.$usefile.
+if [ "$USER" = "nbrubake" ]; then
+	export MISE_ENV=work
+else
+	export MISE_ENV=personal
 fi
 
 if [ -f $HOME/.cargo/env ]; then
