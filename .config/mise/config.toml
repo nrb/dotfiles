@@ -1,3 +1,5 @@
+min_version = "2026.12.11"
+
 [settings]
 auto_update = true
 
@@ -6,24 +8,25 @@ builtin = "history-watch"
 
 
 # Dock settings that have friendly names
-[bootstrap.macos.dock]
+[bootstrap.settings.macos.dock]
 autohide = true
 orientation = "bottom"
 magnification = false
 tilesize = 64
 
-[bootstrap.macos.finder]
+[bootstrap.settings.macos.finder]
 show_all_files = true
 
 
-[bootstrap.macos.defaults."com.apple.dock"]
+[bootstrap.settings.macos.defaults."com.apple.dock"]
 "no-glass" = true
 "mineffect" = "scale"
 "launchanim" = false
 "show-process-indicators" = true
 
-[bootstrap.macos.defaults."com.apple.finder"]
+[bootstrap.settings.macos.defaults."com.apple.finder"]
 "NewWindowTarget" = "PfLo"
+"NewWindowTargetPath" = "file://{{ env.HOME }}"
 "ShowExternalHardDrivesOnDesktop" = false
 "ShowHardDrivesOnDesktop" = false
 "ShowMountedServersOnDesktop" = false
@@ -31,18 +34,18 @@ show_all_files = true
 "_FXShowPosixPathInTitle" = true
 "EmptyTrashSecurely" = true
 
-[bootstrap.macos.defaults."com.apple.universalaccess"]
+[bootstrap.settings.macos.defaults."com.apple.universalaccess"]
 "reduceTransparency" = true
 
-[bootstrap.macos.defaults."com.apple.desktopservices"]
+[bootstrap.settings.macos.defaults."com.apple.desktopservices"]
 "DSDontWriteNetworkStores" = true
 
-[bootstrap.macos.defaults."NSGlobalDomain"]
+[bootstrap.settings.macos.defaults."NSGlobalDomain"]
 "AppleShowAllExtensions" = true
 "NSAutomaticQuoteSubstitutionEnabled" = false
 "NSAutomaticDashSubstitutionEnabled" = false
 
-[bootstrap.macos.defaults."com.apple.ActivityMonitor"]
+[bootstrap.settings.macos.defaults."com.apple.ActivityMonitor"]
 "OpenMainWindow" = true
 "ShowCategory" = 0
 
@@ -104,7 +107,7 @@ show_all_files = true
 "brew-cask:moom" = "latest"
 "brew-cask:obsidian" = "latest"
 "brew-cask:rectangle" = "latest"
-"brew-cask:unetbootin" = "latest"
+"brew-cask:unetbootin" = { appdir = "/Applications" }
 "brew-cask:vanilla" = "latest"
 "brew-cask:visual-studio-code" = "latest"
 "brew-cask:zoom" = "latest"
