@@ -1,0 +1,10 @@
+*
+
+!.gitignore
+
+!cli.json
+!settings.json
+!tui.json
+!AGENTS.md
+!agents/
+!agents/**
