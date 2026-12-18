@@ -13,13 +13,9 @@ Pause and ask if working in a conversation.
 
 # Code formatting
 
-Look for `make` targets that lint and format code when making changes.
-Use them.
-Examples such as:
-
-    - `make lint`
-    - `make verify-lint`
-    - `make imports`
+Look for code formatting and linting tools in repos.
+These might be `make` targets or programs like `black`.
+Code must always pass linting.
 
 # Testing
 
