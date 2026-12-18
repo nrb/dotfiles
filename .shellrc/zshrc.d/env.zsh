@@ -106,6 +106,8 @@ fi
 # top of the shared mise.toml tools, mirroring osx_setup's Brewfile.$usefile.
 if [ "$USER" = "nbrubake" ]; then
 	export MISE_ENV=work
+  # Work-exclusive env stuff should go here.
+  source ${ZSHRC_DIR}/work_env.sh
 else
 	export MISE_ENV=personal
 fi
@@ -123,14 +125,6 @@ if [[ -z $(which codex) ]]; then
   eval "$(codex completion zsh)"
 fi
 
-# Openshift makefiles have issues with containers on arm64. Turn it off for now
-export NO_DOCKER=1
-
 alias docker=podman
-
-# Work settings that I don't want to commit to public repos
-if [ -f ${ZSHRC_DIR}/work_env.sh ]; then
-  source ${ZSHRC_DIR}/work_env.sh
-fi
 
 export GPG_TTY=$(tty)

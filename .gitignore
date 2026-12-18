@@ -46,7 +46,7 @@ openstack-ansible/roles/
 .idea/
 .pi/agent/auth.json
 .pi/agent/npm
-work_env.sh
+work_env.local.sh
 
 **/.claude/settings.local.json
 .claude/.credentials.json
