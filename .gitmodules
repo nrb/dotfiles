@@ -1,24 +1,6 @@
-[submodule ".vim/bundle/vim-go"]
-	path = .vim/pack/nrb/start/vim-go
-	url = https://github.com/fatih/vim-go
-[submodule ".vim/bundle/ultisnips"]
-	path = .vim/pack/nrb/start/ultisnips
-	url = https://github.com/SirVer/ultisnips
-[submodule ".vim/bundle/supertab"]
-	path = .vim/pack/nrb/start/supertab
-	url = https://github.com/ervandew/supertab
-[submodule ".vim/bundle/vim-airline/vim-airline"]
-	path = .vim/pack/nrb/start/vim-airline/vim-airline
-	url = https://github.com/vim-airline/vim-airline.git
 [submodule ".vim/bundle/vim-addon-mw-utils"]
 	path = .vim/bundle/vim-addon-mw-utils
 	url = https://github.com/MarcWeber/vim-addon-mw-utils.git
 [submodule ".vim/bundle/tlib_vim"]
 	path = .vim/bundle/tlib_vim
 	url = https://github.com/tomtom/tlib_vim.git
-[submodule ".vim/pack/nrb/start/ctrlp.vim"]
-	path = .vim/pack/nrb/start/ctrlp.vim
-	url = https://github.com/ctrlpvim/ctrlp.vim
-[submodule ".vim/pack/nrb/start/vim-markdown"]
-	path = .vim/pack/nrb/start/vim-markdown
-	url = https://github.com/plasticboy/vim-markdown
