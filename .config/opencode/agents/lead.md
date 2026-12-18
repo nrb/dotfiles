@@ -1,6 +1,7 @@
 ---
 description: Leads a team of subagents to accomplish a coding task
 mode: primary
+name: Lead
 ---
 # Lead Agent
 
