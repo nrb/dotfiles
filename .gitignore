@@ -61,3 +61,4 @@ work_env.local.sh
 .gnupg/public-keys.d/
 .gnupg/trustdb.gpg
 
+.config/openchamber/
