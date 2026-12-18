@@ -19,4 +19,4 @@ alias claude='claude --settings ${HOME}/.claude/work-settings.json'
 # We do this in here rather than directly in git configuration because
 # git configuration can only include things based on directory, and that
 # doesn't work with shared things like the dotfiles.
-export GIT_SSH_COMMAND="ssh -v -i ~/.ssh/work.pub -o IdentitiesOnly=yes"
+export GIT_SSH_COMMAND="ssh -i ~/.ssh/work.pub -o IdentitiesOnly=yes"
