@@ -7,7 +7,3 @@ if [ -d $HOME/.dotfiles/.shellrc/zshrc.d ]; then
     source $file
   done
 fi
-
-# opencode
-export PATH="/Users/nbrubake/.opencode/bin:$PATH"
-export PATH="/opt/homebrew/opt/sqlite/bin:$PATH"

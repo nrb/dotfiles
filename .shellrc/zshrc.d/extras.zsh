@@ -1,12 +1,3 @@
-
-if $(which minikube > /dev/null); then
-    eval $(minikube docker-env)
-fi
-
-mkreload() {
-    eval $(minikube docker-env)
-}
-
 # Fork and clone a Kubernetes or kubernetes-sigs project, setting up correct OpenShift repository information
 fork_and_clone() {
     kube=$1

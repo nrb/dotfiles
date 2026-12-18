@@ -178,7 +178,7 @@ zstyle ':completion:*:history-words' list false
 zstyle ':completion:*:history-words' menu yes
 
 
-if $(which direnv > /dev/null); then
+if $(command -v direnv > /dev/null 2>&1); then
     eval "$(direnv hook zsh)"
 fi
 
