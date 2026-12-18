@@ -55,6 +55,7 @@
   "effortLevel": "medium",
   "promptSuggestionEnabled": false,
   "tui": "fullscreen",
+  "prefersReducedMotion": false,
   "skipDangerousModePermissionPrompt": true,
   "editorMode": "vim"
 }
