@@ -47,34 +47,30 @@ return {
   },
 
   -- Telescope uses tree-sitter as an info source.
-  -- Pinned to the legacy `master` branch: the `main` branch is an incompatible
-  -- rewrite that requires Neovim 0.12+, and this config targets Neovim 0.11.
+  -- `main` branch (incompatible rewrite): highlighting and indentation are
+  -- NOT enabled by setup(); they are wired up via FileType autocmds in
+  -- lua/config/autocmds.lua. Requires Neovim 0.12+ and tree-sitter-cli.
   {
     "nvim-treesitter/nvim-treesitter",
-    branch = "master",
     lazy = false,
     build = ":TSUpdate",
     config = function()
-      -- The legacy `master` branch configures highlighting/indent via
-      -- `nvim-treesitter.configs`; the `nvim-treesitter` module only exists on `main`.
-      require("nvim-treesitter.configs").setup({
-        highlight = {
-          enable = true,
-        },
-        indent = {
-          enable = true,
-        },
-        ensure_installed = {
-          "go",
-          "rust",
-          "python",
-          "toml",
-          "json",
-          "yaml",
-          "html",
-          "vim",
-          "bash",
-        },
+      -- Defaults install parsers/queries into stdpath('data')/site.
+      require("nvim-treesitter").setup({})
+      -- No-op for parsers that are already installed and up to date.
+      require("nvim-treesitter").install({
+        "go",
+        "rust",
+        "python",
+        "toml",
+        "json",
+        "yaml",
+        "html",
+        "vim",
+        "bash",
+        -- markdown_inline is required for highlighting code in markdown (injections)
+        "markdown",
+        "markdown_inline",
       })
     end,
   },
